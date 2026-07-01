@@ -8,8 +8,14 @@ const Dashboard = () => {
         <>
             <Navbar />
             <div className="container mt-4">
-                <h2>Bienvenido, {usuario?.nombre}</h2>
-                <p>Roles: {usuario?.roles?.join(", ")}</p>
+                <div className="welcome-banner">
+                    <h2>Bienvenido, {usuario?.nombre}</h2>
+                    <div className="mt-2">
+                        {usuario?.roles?.map((rol) => (
+                            <span key={rol} className="role-badge">{rol}</span>
+                        ))}
+                    </div>
+                </div>
             </div>
         </>
     );

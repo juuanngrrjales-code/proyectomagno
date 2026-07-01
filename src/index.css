@@ -1,111 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Merriweather:wght@400;700&display=swap');
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --vintage-brown: #5c4033;
+  --vintage-dark: #3e2c23;
+  --vintage-gold: #b8860b;
+  --vintage-gold-light: #d4af37;
+  --vintage-cream: #f5ecd9;
+  --vintage-paper: #fbf5e9;
+  --vintage-red: #7c2d12;
+  --vintage-green: #4a5d3a;
 }
 
 body {
-  margin: 0;
+  background: var(--vintage-cream);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(184, 134, 11, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(92, 64, 51, 0.06) 0%, transparent 50%);
+  color: var(--vintage-dark);
+  font-family: "Merriweather", Georgia, serif;
+  min-height: 100vh;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+h1, h2, h3, .navbar-brand {
+  font-family: "Playfair Display", Georgia, serif !important;
+}
+
+/* ---- Botones ---- */
+.btn-primary {
+  background: var(--vintage-brown) !important;
+  border: 2px solid var(--vintage-gold) !important;
+  color: var(--vintage-paper) !important;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 2px !important;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background: var(--vintage-dark) !important;
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.25);
+}
+.btn-success {
+  background: var(--vintage-green) !important;
+  border: 2px solid #6b7f52 !important;
+  color: var(--vintage-paper) !important;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  border-radius: 2px !important;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+.btn-danger {
+  background: var(--vintage-red) !important;
+  border: 2px solid #9a3f1f !important;
+  border-radius: 2px !important;
+  font-weight: 700;
+}
+.btn-outline-light {
+  border: 1.5px solid var(--vintage-gold-light) !important;
+  color: var(--vintage-paper) !important;
+  border-radius: 2px !important;
+}
+.btn-outline-light:hover {
+  background: rgba(212, 175, 55, 0.2) !important;
+}
+
+/* ---- Navbar ---- */
+.app-navbar {
+  background: var(--vintage-dark) !important;
+  border-bottom: 3px double var(--vintage-gold-light);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+.app-navbar .navbar-brand {
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 1.4rem;
+  color: var(--vintage-gold-light) !important;
+}
+.app-navbar .nav-link {
+  color: var(--vintage-cream) !important;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.5px;
+}
+.app-navbar .nav-link:hover {
+  color: var(--vintage-gold-light) !important;
+}
+
+/* ---- Tarjetas de auth (login/register) ---- */
+.auth-wrapper {
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(rgba(62, 44, 35, 0.85), rgba(62, 44, 35, 0.85)),
+    repeating-linear-gradient(45deg, #5c4033 0px, #5c4033 2px, #4a332a 2px, #4a332a 4px);
+  padding: 2rem 1rem;
 }
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
+.auth-card {
+  background: var(--vintage-paper);
   border-radius: 4px;
-  color: var(--text-h);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  border: 3px double var(--vintage-gold);
+  overflow: hidden;
+}
+.auth-card-header {
+  background: var(--vintage-dark);
+  color: var(--vintage-gold-light);
+  padding: 2rem 1.5rem 1.5rem;
+  text-align: center;
+  border-bottom: 3px double var(--vintage-gold-light);
+}
+.auth-card-header h3 {
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 1px;
+}
+.auth-card-header small {
+  color: var(--vintage-cream);
+  font-style: italic;
+}
+.auth-card-body {
+  padding: 2rem;
+}
+.form-label {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: var(--vintage-brown);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-control {
+  border: 1.5px solid #c9b896 !important;
+  border-radius: 2px !important;
+  background: #fffdf8 !important;
+  font-family: "Merriweather", serif;
+}
+.form-control:focus {
+  border-color: var(--vintage-gold) !important;
+  box-shadow: 0 0 0 0.15rem rgba(184, 134, 11, 0.25) !important;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---- Dashboard ---- */
+.welcome-banner {
+  background: var(--vintage-paper);
+  color: var(--vintage-dark);
+  border-radius: 4px;
+  padding: 2.5rem;
+  border: 3px double var(--vintage-gold);
+  box-shadow: 0 8px 25px rgba(92, 64, 51, 0.15);
+}
+.welcome-banner h2 {
+  font-weight: 800;
+  color: var(--vintage-brown);
+}
+.role-badge {
+  display: inline-block;
+  background: transparent;
+  color: var(--vintage-brown);
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  padding: 0.3rem 0.9rem;
+  border: 1.5px solid var(--vintage-gold);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  margin-right: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Productos ---- */
+.page-title {
+  font-weight: 800;
+  color: var(--vintage-brown);
+  border-bottom: 2px solid var(--vintage-gold);
+  padding-bottom: 0.4rem;
+  display: inline-block;
+}
+.table-productos {
+  background: var(--vintage-paper);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid var(--vintage-gold);
+  box-shadow: 0 6px 20px rgba(92, 64, 51, 0.12);
+}
+.table-productos thead {
+  background: var(--vintage-dark);
+  color: var(--vintage-gold-light);
+}
+.table-productos thead th {
+  border: none;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+.table-productos tbody td {
+  font-family: "Merriweather", serif;
+  border-color: #e5d9bd !important;
+}
+.table-productos tbody tr:hover {
+  background-color: #f0e6cc;
+}
+.badge-stock-ok {
+  background: transparent;
+  color: var(--vintage-green);
+  border: 1.5px solid var(--vintage-green);
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.badge-stock-bajo {
+  background: transparent;
+  color: var(--vintage-red);
+  border: 1.5px solid var(--vintage-red);
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.badge-activo {
+  background: transparent;
+  color: var(--vintage-brown);
+  border: 1.5px solid var(--vintage-gold);
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.badge-inactivo {
+  background: #e5ded0;
+  color: #8a8070;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+/* ---- Formulario producto ---- */
+.form-card {
+  background: var(--vintage-paper);
+  border-radius: 4px;
+  padding: 2.5rem;
+  border: 3px double var(--vintage-gold);
+  box-shadow: 0 10px 30px rgba(92, 64, 51, 0.15);
 }

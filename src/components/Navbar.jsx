@@ -11,8 +11,8 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-3">
-            <Link className="navbar-brand" to="/dashboard">Mi Tienda</Link>
+        <nav className="navbar navbar-expand-lg navbar-dark app-navbar px-3">
+            <Link className="navbar-brand" to="/dashboard">❦ Mi Tienda</Link>
             <div className="collapse navbar-collapse">
                 <ul className="navbar-nav me-auto">
                     <li className="nav-item">
@@ -24,7 +24,9 @@ const Navbar = () => {
                 </ul>
                 {usuario && (
                     <div className="d-flex align-items-center">
-                        <span className="text-white me-3">Hola, {usuario.nombre}</span>
+                        <span className="text-white me-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                            Hola, {usuario.nombre}
+                        </span>
                         <button className="btn btn-outline-light btn-sm" onClick={handleLogout}>
                             Cerrar sesión
                         </button>

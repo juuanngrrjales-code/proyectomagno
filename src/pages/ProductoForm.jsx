@@ -67,67 +67,71 @@ const ProductoForm = () => {
         <>
             <Navbar />
             <div className="container mt-4" style={{ maxWidth: "500px" }}>
-                <h2>{esEdicion ? "Editar producto" : "Nuevo producto"}</h2>
-                {error && <div className="alert alert-danger">{error}</div>}
-                <form onSubmit={handleSubmit}>
-                    <div className="mb-3">
-                        <label className="form-label">ID Categoría</label>
-                        <input
-                            type="number"
-                            name="idCategoria"
-                            className="form-control"
-                            value={form.idCategoria}
-                            onChange={handleChange}
-                            required
-                        />
-                    </div>
-                    <div className="mb-3">
-                        <label className="form-label">Nombre</label>
-                        <input
-                            type="text"
-                            name="nombre"
-                            className="form-control"
-                            value={form.nombre}
-                            onChange={handleChange}
-                            required
-                        />
-                    </div>
-                    <div className="mb-3">
-                        <label className="form-label">Precio</label>
-                        <input
-                            type="number"
-                            name="precio"
-                            className="form-control"
-                            value={form.precio}
-                            onChange={handleChange}
-                            required
-                        />
-                    </div>
-                    <div className="mb-3">
-                        <label className="form-label">Stock</label>
-                        <input
-                            type="number"
-                            name="stock"
-                            className="form-control"
-                            value={form.stock}
-                            onChange={handleChange}
-                            required
-                        />
-                    </div>
-                    <div className="form-check mb-3">
-                        <input
-                            type="checkbox"
-                            name="estado"
-                            className="form-check-input"
-                            checked={form.estado}
-                            onChange={handleChange}
-                        />
-                        <label className="form-check-label">Activo</label>
-                    </div>
-                    <button type="submit" className="btn btn-primary">
-                        Guardar
-                    </button>
-                </form>
+                <div className="form-card">
+                    <h2 className="page-title mb-3">
+                        {esEdicion ? "Editar Producto" : "Nuevo Producto"}
+                    </h2>
+                    {error && <div className="alert alert-danger">{error}</div>}
+                    <form onSubmit={handleSubmit}>
+                        <div className="mb-3">
+                            <label className="form-label">ID Categoría</label>
+                            <input
+                                type="number"
+                                name="idCategoria"
+                                className="form-control"
+                                value={form.idCategoria}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                        <div className="mb-3">
+                            <label className="form-label">Nombre</label>
+                            <input
+                                type="text"
+                                name="nombre"
+                                className="form-control"
+                                value={form.nombre}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                        <div className="mb-3">
+                            <label className="form-label">Precio</label>
+                            <input
+                                type="number"
+                                name="precio"
+                                className="form-control"
+                                value={form.precio}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                        <div className="mb-3">
+                            <label className="form-label">Stock</label>
+                            <input
+                                type="number"
+                                name="stock"
+                                className="form-control"
+                                value={form.stock}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                        <div className="form-check mb-3">
+                            <input
+                                type="checkbox"
+                                name="estado"
+                                className="form-check-input"
+                                checked={form.estado}
+                                onChange={handleChange}
+                            />
+                            <label className="form-check-label">Activo</label>
+                        </div>
+                        <button type="submit" className="btn btn-primary">
+                            Guardar
+                        </button>
+                    </form>
+                </div>
             </div>
         </>
     );
